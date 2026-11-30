@@ -1,0 +1,4 @@
+metric_id,metric,value,unit,evidence_type,source,assumption
+monthly_documents,Monthly documents,900,documents,Reported estimate,Discovery notes,One client
+monthly_entry_hours,Monthly template entry hours,88,hours,Calculated estimate,Discovery notes,4 hours per day multiplied by 22 working days
+monthly_documents_with_errors,Monthly documents with errors,90,documents,Calculated estimate,Discovery notes,900 documents multiplied by reported 10 percent

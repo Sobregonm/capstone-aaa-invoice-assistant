@@ -1,0 +1,50 @@
+[
+  {
+    "status": "REVIEW_REQUIRED",
+    "extracted": {
+      "supplier_name": "Proveedor Ficticio 08",
+      "supplier_id": "00000000000",
+      "invoice_number": "FTEST-000008",
+      "invoice_date": "2026-10-08",
+      "due_date": null,
+      "currency": "PEN",
+      "taxable_base": "380.00",
+      "igv_rate": "18",
+      "igv_amount": "68.40",
+      "total_amount": "448.40",
+      "description": "Compra de materiales de oficina"
+    },
+    "alerts": [
+      "synthetic_supplier_id_not_valid_for_import"
+    ],
+    "total_difference": "0.00",
+    "validation_scope": "Basic checks for standard invoices only",
+    "response_id": "resp_0c382180e5a6c17b006b0c0a1fb6ec87d2aa840d024b1ad354",
+    "model": "gpt-4o-mini-2024-07-18",
+    "usage": {
+      "input_tokens": 25782,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 119,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 25901
+    },
+    "monitoring": {
+      "started_at": "2026-11-29T11:18:55.530Z",
+      "execution_id": "4001",
+      "file_name": "PE-DEV-008.png",
+      "source": "n8n",
+      "dataset": "synthetic_peru_development",
+      "finished_at": "2026-11-29T11:18:59.321Z"
+    },
+    "approved": false
+  }
+]
