@@ -159,9 +159,16 @@ The n8n POC does not read the local `.env` file.
 
 ## Round 1 feedback
 
-The teacher allowed the project to continue during initial scoping.
+Round 1 feedback was received on 30 November 2026.
 
-The final KEEP or CHANGE decision is pending the Round 1 review.
-See [Decision status](feedback/round1_decision.md).
+Decision: KEEP the industry and use case.
+
+Round 2 will focus on extraction, validation, human review
+and a draft Excel export for one AAA client in Peru.
+
+SIRE matching remains a possible later extension.
+
+See [Round 1 decision](feedback/round1_decision.md)
+for the feedback summary, reasons and proposed MVP scope.
 
 Round 2 and a working MVP are required.
