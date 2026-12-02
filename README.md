@@ -1,6 +1,6 @@
 # AAA Purchase Invoice Assistant
 
-Round 1 capstone — Sandra Obregon
+Round 2 capstone — Sandra Obregon
 Ironhack AI Consulting Bootcamp
 
 ## Business context
@@ -26,9 +26,19 @@ Basic validation rules flag issues for human review.
 The assistant remains responsible for reviewing the values.
 Expense accounts and cost centres require human input.
 
-Round 1 demonstrates extraction, basic validation and monitoring.
-Excel template export is proposed for the Round 2 MVP.
-There is no automatic accounting import.
+Round 1 demonstrated extraction, basic validation and monitoring.
+Round 2 adds a local Streamlit MVP with human correction, accounting
+inputs and a temporary monthly batch for one combined CONCAR-template
+draft Excel download. The review workbook download is optional.
+
+Main flow: review and save → save accounting details → add to monthly
+draft → repeat for another invoice → download one workbook.
+The user confirmed this flow with two synthetic invoices.
+The batch checks a common accounting period and duplicates within the
+current session. It does not query CONCAR. The list is lost when the
+session ends or the server restarts.
+The MVP uses synthetic invoices only. It does not import or approve
+accounting entries. Saving a draft is not formal approval.
 
 ## Review the project
 
@@ -46,6 +56,23 @@ There is no automatic accounting import.
 | Development results | [Results](langsmith/development_results.md) |
 | Cost assumptions | [Assumptions](cost_estimation/assumptions.md) |
 | Budget and timeline | [Cost and timeline](cost_estimation/cost_timeline.md) |
+
+## Round 2 deliverables
+
+- [Use case definition](use_case_definition.md)
+- [MVP documentation and run instructions](mvp_documentation.md)
+- [ROI and risks](roi_risk_assessment.md)
+- [Strategic plan](strategic_plan.md)
+
+Run from the repository root:
+
+```bash
+python -m pip install -r requirements.txt
+python -m streamlit run mvp/app.py --server.maxUploadSize 10
+```
+
+Configure the private webhook settings as described in the MVP guide.
+OpenAI and LangSmith credentials remain in n8n.
 
 ## Dashboard
 
@@ -76,8 +103,8 @@ No separate Python extraction call is needed.
 
 ## Python utilities
 
-Python 3.11 is used for local data preparation.
-The external dependency is Pillow.
+Python 3.11 is used for the MVP and local data preparation.
+Dependencies include Pillow, Streamlit, openpyxl and python-dotenv.
 
 Run these commands from the repository root only when needed:
 
@@ -126,18 +153,44 @@ Evidence folders:
 
 No real client invoices are included.
 
+Round 2 user checks confirmed document switching without old fields
+or downloads, extraction of the next invoice, and a two-invoice monthly
+draft download. These functional checks do not establish production
+reliability, measured savings or real CONCAR import acceptance.
+
 ## Budget summary
 
-Planning estimates:
-- Initial investment: USD 1,440.
+Round 2 planning estimates:
+
+- Implementation plus contingency: USD 1,440.
+- Additional pilot support: USD 100.
+- Total upfront amount used in ROI: USD 1,540.
 - Monthly operating subtotal: USD 84.25.
-- Partial pilot budget: USD 1,624.25.
+- Two-month launch cost: USD 1,708.50, with no credited benefits.
 
-USD 25/hour is an academic consulting rate assumption.
-These figures are not actual bills or supplier quotes.
+The base case assumes a 39% gross entry reduction because AI extracts
+fields instead of staff typing every value. From 88 entry hours/month,
+this releases 34.32 gross hours. Deducting 4 additional handling hours
+leaves 30.32 net hours/month, valued at USD 303.20 at USD 10/hour.
+After USD 84.25 monthly operations, the monthly contribution is USD 218.95.
 
-Scanning and review labour and other stated exclusions
-are not included. See the cost documents for details.
+With USD 1,540 upfront, costs from month 1 and no credited benefits in
+months 1–2, estimated capacity-value ROI is 18.86% at 12 months and
+125.43% at 36 months. Break-even is approximately 9.80 months from
+initiation, during month 10. These are assumptions, not measured returns.
+
+The scenarios use 20%, 39% and 50% gross entry reductions, each with
+4 additional handling hours/month. These hours cover incremental review,
+correction, upload, exceptions and other extra handling, deducted once.
+They are not measured. All human work must be included in the pilot.
+Maintenance is already priced in monthly operations.
+
+The 20% comparable full-process pilot target is a separate metric.
+Capacity value is not payroll or cash savings. See the ROI assessment
+for full calculations, excluded costs and limitations.
+USD 25/hour is an academic consulting rate; USD 10/hour is the separate
+illustrative staff rate. Neither is a verified actual cost.
+Historical Round 1 cost records remain unchanged.
 
 ## Limits and next steps
 
@@ -146,8 +199,9 @@ No time savings or business error reduction have been measured.
 
 Recorded duration excludes scanning, upload and human review.
 
-The next stage is to improve reliability, build a reviewed
-Excel export and prepare a controlled pilot.
+The synthetic MVP now exports reviewed drafts. The next stage is to
+close pending tests and prepare a controlled pilot with full human-time
+measurement. No real CONCAR import acceptance is claimed.
 
 ## Credentials
 
@@ -163,7 +217,7 @@ Round 1 feedback was received on 30 November 2026.
 
 Decision: KEEP the industry and use case.
 
-Round 2 will focus on extraction, validation, human review
+Round 2 focuses on extraction, validation, human review
 and a draft Excel export for one AAA client in Peru.
 
 SIRE matching remains a possible later extension.
@@ -171,4 +225,6 @@ SIRE matching remains a possible later extension.
 See [Round 1 decision](feedback/round1_decision.md)
 for the feedback summary, reasons and proposed MVP scope.
 
-Round 2 and a working MVP are required.
+The final presentation is 10 minutes, including a 2–4 minute MVP demo.
+A 2–5 minute backup recording remains pending. No separate POC demo
+is planned for this unchanged use case.

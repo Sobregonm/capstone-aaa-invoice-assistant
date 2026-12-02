@@ -1,1 +1,4 @@
 Pillow
+streamlit
+openpyxl
+python-dotenv
